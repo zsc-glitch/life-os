@@ -1,0 +1,36 @@
+{
+  "id": "life-os",
+  "name": "Life OS",
+  "description": "个人生活操作系统 - 整合知识、日志、习惯的智能仪表盘",
+  "version": "1.0.0",
+  "author": "zsc-glitch",
+  "homepage": "https://github.com/zsc-glitch/life-os",
+  "skills": ["./SKILL.md"],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "dataDir": {
+        "type": "string",
+        "description": "数据存储目录",
+        "default": "~/.life-os"
+      },
+      "syncEnabled": {
+        "type": "boolean",
+        "description": "启用数据同步",
+        "default": true
+      },
+      "insightsEnabled": {
+        "type": "boolean",
+        "description": "启用AI洞察",
+        "default": true
+      },
+      "reportSchedule": {
+        "type": "string",
+        "description": "报告生成频率",
+        "enum": ["daily", "weekly", "monthly", "none"],
+        "default": "weekly"
+      }
+    },
+    "additionalProperties": false
+  }
+}
