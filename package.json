@@ -1,0 +1,49 @@
+{
+  "name": "@zsc-glitch/life-os",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "个人生活操作系统 - 整合知识、日志、习惯的智能仪表盘",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/cli/index.js"
+  },
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "life",
+    "dashboard",
+    "goals",
+    "productivity",
+    "habits",
+    "journal"
+  ],
+  "author": "zsc-glitch",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zsc-glitch/life-os.git"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"]
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "SKILL.md",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@sinclair/typebox": ">=0.34.0",
+    "openclaw": ">=2026.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
