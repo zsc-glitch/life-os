@@ -48,10 +48,12 @@ async function readJson(filepath, defaultValue) {
     }
 }
 async function writeJson(filepath, data) {
-    await fs.writeFile(filepath, JSON.stringify(data, null, 2), "utf-8");
+    const tmpPath = filepath + ".tmp";
+    await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), "utf-8");
+    await fs.rename(tmpPath, filepath);
 }
 function generateId() {
-    return `goal-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    return `goal-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 export default definePluginEntry({
     id: "life-os",

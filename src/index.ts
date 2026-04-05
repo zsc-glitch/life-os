@@ -56,11 +56,13 @@ async function readJson<T>(filepath: string, defaultValue: T): Promise<T> {
 }
 
 async function writeJson(filepath: string, data: unknown): Promise<void> {
-  await fs.writeFile(filepath, JSON.stringify(data, null, 2), "utf-8");
+  const tmpPath = filepath + ".tmp";
+  await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), "utf-8");
+  await fs.rename(tmpPath, filepath);
 }
 
 function generateId(): string {
-  return `goal-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+  return `goal-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
 export default definePluginEntry({
